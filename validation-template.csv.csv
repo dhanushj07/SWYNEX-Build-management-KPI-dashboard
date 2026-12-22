@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"Unfiltered Net Sales = $699,180.00; North filter = $177,930.00; Margin = 34.99%; Return Rate = 8.07%",Matches expected values exactly after cleaning (483 rows),PASS,dashboard-validation-filled.xlsx diff = $0.00 & kpi-dashboard.xlsx
+T02,Missing or empty input,10 invalid dates & 7 remaining missing unit_price rows excluded; empty filter returns 0 / No Data safely,Invalid rows excluded from Clean_Data; dashboard status card handles 0 rows as 'No Data',PASS,Clean_Data row count = 483 & IFERROR/IF formulas in Dashboard tab
+T03,Constraint violation,Duplicate rows (25) and inconsistent casing (e.g. 'home' vs 'Home') normalized without double-counting,Deduplicated from 525 to 500 unique rows; 4 unified regions & 4 unified categories,PASS,Raw (525) vs Clean (483) reconciliation in Summary_Tables tab
